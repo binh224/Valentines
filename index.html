@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<title>Happy Valentine's Day</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100vh;
+    background-color: #fae1dd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.evelope {
+    position: relative;
+    z-index: 1;
+    top: -5px;
+}
+.evelope::before {
+    content: "";
+    position: absolute;
+    height: 300px;
+    width: 300px;
+    background-color: #fd556c;
+    top: -135px;
+    left: 50px;
+    rotate: 45deg;
+    border-radius: 28px;
+    box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.5);
+}
+.container {
+    position: relative;
+    top: 18%;
+    animation: float 3s ease-in-out infinite;
+    width: 90%;
+    max-width: 420px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+}
+
+.card-hb {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    max-width: 400px;
+    background-color: #ee6779;
+    border-radius: 10px 10px 20px 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0,0,0,0.2);
+    pointer-events: auto;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin: 0 auto;
+}
+
+.card-hb:hover {
+    transform: translateY(-25px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 15px 30px rgba(0,0,0,0.3);
+    animation-play-state: paused;
+}
+
+.card-hb:hover .card {
+    transform: translateY(-160px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(0, 0, 0, 0.05);
+    @media (max-width: 768px) { 
+      transform: translateY(-130px);
+    }
+    @media (max-width: 480px) {
+      transform: translateY(-110px);
+    }
+}
+
+.card-hb.disabled-hover:hover {
+    transform: none;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-hb.disabled-hover:hover .card {
+    transform: none;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-hb::before {
+    content: "";
+    position: absolute;
+    height: 300px;
+    width: 298px;
+    background-color: #fd556c;
+    top: -135px;
+    left: 51px;
+    rotate: 225deg;
+    pointer-events: auto;
+    border-radius: 28px;
+    box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.hide {
+    position: absolute;
+    height: 250px;
+    width: 500px;
+    top: -250px;
+    left: -50px;
+    background-color: #fae1dd;
+    z-index: 2;
+}
+
+.open {
+    position: absolute;
+    width: 25px;
+    height: 40px;
+    top: 55%;
+    left: 45%;
+    background-color: #ffffff;
+    transform: rotate(-45deg);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    z-index: 3;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.open:hover {
+    transform: rotate(-45deg) scale(1.1);
+}
+
+.open::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 40px;
+    left: 8px;
+    top: 8px;
+    background-color: #ffffff;
+    transform: rotate(90deg);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    z-index: 3;
+}
+
+.card {
+    position: absolute;
+    height: 230px;
+    width: 370px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 8px 8px 8px 8px;
+    top: -0px;
+    left: 14px;
+    transition: 1.5s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 10px;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.text {
+    font-size: 40px;
+    color: #ee6779;
+    font-family: 'Brush Script MT', cursive;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-a {
+    color: #fd556c;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.gift-i {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    font-family: "Varela Round", sans-serif;
+    height: 30px;
+}
+
+.out {
+    position: absolute;
+    border-right: 200px #ff94a3 solid;
+    border-bottom: 125px solid transparent;
+    border-top: 120px solid transparent;
+    top: 7px;
+    left: 200px;
+    border-radius: 0 0 20px 20px;
+}
+.out::before {
+    content: "";
+    position: absolute;
+    border-left: 408px #fd556c solid;
+    border-top: 245px solid transparent;
+    left: -200px;
+    top: -120px;
+    border-radius: 0px 0 32px 20px;
+}
+
+#intro-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.intro-heart {
+    position: absolute;
+    width: 20px; 
+    height: 32px;
+    background-color: var(--heart-color);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: bloomShakeAndFall 4.5s ease-in-out forwards;
+}
+
+.intro-heart::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 32px;
+    left: 6px; 
+    top: 6px;
+    background-color: var(--heart-color);
+    transform: rotate(90deg);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+@keyframes bloomShakeAndFall {
+    0% { transform: rotate(-45deg) scale(0); opacity: 0; }
+    15% { opacity: 1; transform: rotate(-45deg) scale(var(--final-scale)); }
+    30% { transform: rotate(-40deg) scale(var(--final-scale)); }
+    40% { transform: rotate(-50deg) scale(var(--final-scale)); }
+    50% { transform: rotate(-45deg) scale(var(--final-scale)); opacity: 1; }
+    100% { transform: rotate(-45deg) scale(var(--final-scale)) translate3d(0, 120vh, 0); opacity: 0; }
+}
+
+#falling-hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 98; 
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.falling-heart-wrapper {
+    position: absolute;
+    top: -10%;
+    will-change: transform;
+    animation: fallDown linear infinite;
+}
+
+.falling-heart-shape {
+    width: 15px;
+    height: 24px;
+    background-color: var(--color);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    transform: rotate(-45deg);
+    animation: sway1 ease-in-out infinite alternate;
+}
+
+.falling-heart-shape::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 24px;
+    left: 5px;
+    top: 5px;
+    background-color: var(--color);
+    transform: rotate(90deg);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+@keyframes fallDown {
+    to { transform: translateY(120vh); }
+}
+@keyframes fallDriftLeft {
+    to { transform: translateY(120vh) translateX(-100px); }
+}
+@keyframes fallDriftRight {
+    to { transform: translateY(120vh) translateX(100px); }
+}
+
+@keyframes sway1 {
+    0% { transform: rotate(-45deg) translateX(-15px) rotateZ(-10deg); }
+    100% { transform: rotate(-45deg) translateX(15px) rotateZ(10deg); }
+}
+@keyframes sway2 {
+    0% { transform: rotate(-45deg) translateX(-30px) rotateZ(-20deg); }
+    100% { transform: rotate(-45deg) translateX(30px) rotateZ(20deg); }
+}
+@keyframes sway3 {
+    0% { transform: rotate(-45deg) translateX(-10px) rotateZ(-5deg); }
+    100% { transform: rotate(-45deg) translateX(40px) rotateZ(25deg); }
+}
+
+@media (max-width: 768px) {
+    .card-hb { height: 200px; width: 90%; max-width: 320px; }
+    .card { height: 180px; width: 300px; left: 10px; }
+    .text { font-size: 28px; }
+    .text-a { font-size: 18px; }
+    .gift-i { font-size: 12px; }
+    .hide { height: 200px; width: 340px; top: -200px; left: -10px; }
+    .evelope::before { height: 240px; width: 240px; top: -110px; left: 40px; }
+    .card-hb::before { height: 240px; width: 238px; top: -110px; left: 41px; }
+    .out { border-right: 160px #ff94a3 solid; border-bottom: 100px solid transparent; border-top: 96px solid transparent; top: 5px; left: 160px; }
+    .out::before { border-left: 326px #fd556c solid; border-top: 196px solid transparent; left: -160px; top: -96px; }
+    .open { width: 20px; height: 32px; top: 55%; left: 45%; }
+    .open::before { width: 20px; height: 32px; left: 6px; top: 6px; }
+    
+    .card-hb:hover .card { transform: translateY(-130px); }
+}
+
+@media (max-width: 480px) {
+    .card-hb { height: 180px; width: 80%; max-width: 280px; }
+    .card { height: 160px; width: 260px; left: 10px; padding: 15px; }
+    .text { font-size: 24px; margin-bottom: 10px; }
+    .text-a { font-size: 16px; margin-bottom: 15px; }
+    .gift-i { font-size: 10px; height: 24px; }
+    .hide { height: 180px; width: 300px; top: -180px; left: -10px; }
+    .evelope::before { height: 210px; width: 210px; top: -95px; left: 35px; }
+    .card-hb::before { height: 210px; width: 208px; top: -95px; left: 36px; }
+    .out { border-right: 140px #ff94a3 solid; border-bottom: 90px solid transparent; border-top: 86px solid transparent; top: 4px; left: 140px; }
+    .out::before { border-left: 286px #fd556c solid; border-top: 176px solid transparent; left: -140px; top: -86px; }
+    .open { width: 18px; height: 28px; top: 55%; left: 45%; }
+    .open::before { width: 18px; height: 28px; left: 5px; top: 5px; }
+    
+    .card-hb:hover .card { transform: translateY(-110px); }
+}
+</style>
+</head>
+<body>
+
+<div id="intro-container"></div>
+<div id="falling-hearts-container"></div>
+
+<div class="container">
+    <div class="card-hb disabled-hover">
+        <div class="hide"></div>
+        <div class="evelope"></div>
+        <div class="open"></div>
+        <div class="card">
+            <div class="a-i">
+                <div class="gift-i"></div>
+            </div>
+        </div>
+        <div class="out"></div>
+    </div>
+</div>
+
+<script>
+const evelope = document.querySelector('.evelope');
+const hide = document.querySelector('.hide');
+const cardHb = document.querySelector('.card-hb');
+const open = document.querySelector('.open');
+const giftI = document.querySelector('.gift-i');
+let envelopeVisible = true;
+let typingAnimation = null;
+let isTyping = false;
+let hasStartedTyping = false;
+let isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+const message = "Happy Valentine's Day! Chúc Uyên có một ngày Valentine vui vẻ, sớm tìm được một nửa của mình nha!💞";
+
+function typeWriter(text, element, speed = 50) {
+    if (isTyping || hasStartedTyping) return;
+    isTyping = true;
+    hasStartedTyping = true;
+    element.innerHTML = '';
+    let i = 0;
+    typingAnimation = setInterval(() => {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+        } else {
+            clearInterval(typingAnimation);
+            isTyping = false;
+        }
+    }, speed);
+}
+
+function resetTypingEffect() {
+    if (typingAnimation) {
+        clearInterval(typingAnimation);
+        isTyping = false;
+    }
+    hasStartedTyping = false;
+    giftI.innerHTML = '';
+}
+
+function startTypingOnOpen() {
+    setTimeout(() => {
+        if (!hasStartedTyping) {
+            typeWriter(message, giftI);
+        }
+    }, 500);
+}
+
+cardHb.addEventListener('mouseenter', () => {
+    if (!cardHb.classList.contains('disabled-hover') && !hasStartedTyping) {
+        typeWriter(message, giftI);
+    }
+});
+
+if (isMobile) {
+    cardHb.addEventListener('touchstart', (e) => {
+        if (!cardHb.classList.contains('disabled-hover') && !hasStartedTyping) {
+            typeWriter(message, giftI);
+        }
+    });
+}
+
+const openEnvelope = (e) => {
+    e.stopPropagation();
+    evelope.style.display = 'none';
+    hide.style.display = 'none';
+    open.style.display = 'none';
+    envelopeVisible = false;
+    cardHb.classList.remove('disabled-hover');
+    resetTypingEffect();
+    startTypingOnOpen();
+};
+
+evelope.addEventListener('click', openEnvelope);
+open.addEventListener('click', openEnvelope);
+
+cardHb.addEventListener('click', e => {
+    if(!envelopeVisible){
+        e.stopPropagation();
+        evelope.style.display = 'block';
+        hide.style.display = 'block';
+        open.style.display = 'flex';
+        envelopeVisible = true;
+        cardHb.classList.add('disabled-hover');
+        resetTypingEffect();
+    }
+});
+
+document.querySelector('.card').addEventListener('click', e => {
+    e.stopPropagation();
+});
+
+function createHeartIntro() {
+    const introContainer = document.getElementById('intro-container');
+    const colors = ['#ee6779', '#fd556c', '#ff94a3', '#ffc1cc', '#ffffff', '#e35d6a'];
+    const heartCount = 200; 
+
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('intro-heart');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.setProperty('--heart-color', color);
+        
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        heart.style.left = left + 'vw';
+        heart.style.top = top + 'vh';
+        heart.style.setProperty('--random-top', top + 'vh');
+        
+        const scale = Math.random() * 4 + 2; 
+        heart.style.setProperty('--final-scale', scale);
+
+        heart.style.zIndex = Math.floor(Math.random() * 100);
+
+        const delay = Math.random() * 0.8;
+        heart.style.animationDelay = delay + 's';
+
+        introContainer.appendChild(heart);
+    }
+
+    setTimeout(() => {
+        document.querySelector('.container').style.opacity = '1';
+        
+        startFallingHearts();
+    }, 4000);
+
+    setTimeout(() => {
+        introContainer.remove();
+    }, 5000);
+}
+
+function startFallingHearts() {
+    const container = document.getElementById('falling-hearts-container');
+    const colors = ['#ee6779', '#fd556c', '#ff94a3', '#ffc1cc', '#ffffff'];
+    
+    const fallAnims = ['fallDown', 'fallDriftLeft', 'fallDriftRight'];
+    const swayAnims = ['sway1', 'sway2', 'sway3'];
+
+    setInterval(() => {
+        const wrapper = document.createElement('div');
+        wrapper.classList.add('falling-heart-wrapper');
+        
+        const heart = document.createElement('div');
+        heart.classList.add('falling-heart-shape');
+        
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.setProperty('--color', color);
+        
+        wrapper.style.left = Math.random() * 100 + 'vw';
+        
+        const scale = Math.random() * 1.2 + 0.5;
+        wrapper.style.transform = `scale(${scale})`;
+        
+        const fallDuration = Math.random() * 4 + 4;
+        wrapper.style.animationDuration = `${fallDuration}s`;
+        
+        const swayDuration = Math.random() * 2 + 2;
+        heart.style.animationDuration = `${swayDuration}s`;
+        
+        const randomFall = fallAnims[Math.floor(Math.random() * fallAnims.length)];
+        const randomSway = swayAnims[Math.floor(Math.random() * swayAnims.length)];
+        
+        wrapper.style.animationName = randomFall;
+        heart.style.animationName = randomSway;
+
+        wrapper.appendChild(heart);
+        container.appendChild(wrapper);
+        
+        setTimeout(() => {
+            wrapper.remove();
+        }, fallDuration * 1000);
+        
+    }, 150); 
+}
+
+window.addEventListener('load', createHeartIntro);
+</script>
+</body>
+</html>
